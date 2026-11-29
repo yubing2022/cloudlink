@@ -88,7 +88,7 @@ class HomeViewModel @Inject constructor(
                 )
                 // Reconnect WS so any state changes that happened while we
                 // were offline are reflected immediately.
-                ws.connect("ws://118.31.225.109:8000", token)
+                ws.connect("ws://8.153.212.36:8000", token)
             } catch (e: HttpException) {
                 _state.value = _state.value.copy(
                     isLoading = false,

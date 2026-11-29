@@ -22,8 +22,9 @@ set -euo pipefail
 
 # ---------------------------------------------------------------- 配置
 
-INSTANCE_ID="${CLOUDLINK_INSTANCE_ID:-i-bp17ymd3baklc58tzbth}"
-PUBLIC_URL="${CLOUDLINK_PUBLIC_URL:-http://118.31.225.109:8000}"
+INSTANCE_ID="${CLOUDLINK_INSTANCE_ID:-i-uf62otr6k3uan5j8gu3h}"
+REGION="${CLOUDLINK_REGION:-cn-shanghai}"        # 空串则让 workbench 自行推断
+PUBLIC_URL="${CLOUDLINK_PUBLIC_URL:-http://8.153.212.36:8000}"
 REMOTE_ROOT="/opt/cloudlink/backend"          # compose 工作目录，代码副本在这
 CONTAINER="cloudlink-backend"
 CONTAINER_APP="/app"                          # 容器内 app 根
@@ -89,12 +90,20 @@ cd "$ROOT"
 
 wb_exec() {  # wb_exec <command> [timeout]  —— 输出直接流到终端，退出码透传
   local cmd="$1" tmo="${2:-$TIMEOUT}"
-  workbench exec --instance-id "$INSTANCE_ID" --command "$cmd" --timeout "$tmo"
+  if [ -n "$REGION" ]; then
+    workbench exec --instance-id "$INSTANCE_ID" --region "$REGION" --command "$cmd" --timeout "$tmo"
+  else
+    workbench exec --instance-id "$INSTANCE_ID" --command "$cmd" --timeout "$tmo"
+  fi
 }
 
 wb_capture() {  # wb_capture <command> [timeout] —— 捕获输出
   local cmd="$1" tmo="${2:-$TIMEOUT}"
-  workbench exec --instance-id "$INSTANCE_ID" --command "$cmd" --timeout "$tmo" 2>&1
+  if [ -n "$REGION" ]; then
+    workbench exec --instance-id "$INSTANCE_ID" --region "$REGION" --command "$cmd" --timeout "$tmo" 2>&1
+  else
+    workbench exec --instance-id "$INSTANCE_ID" --command "$cmd" --timeout "$tmo" 2>&1
+  fi
 }
 
 add_file() {  # 去重后加入 FILES
@@ -323,7 +332,7 @@ fi
 info "上传到 ECS"
 for f in "${FILES[@]}"; do
   rel="$(rel_to_backend "$f")"
-  if ! workbench upload "$f" "$REMOTE_ROOT/$rel" --instance-id "$INSTANCE_ID" --force >/tmp/.wb_upload.log 2>&1; then
+  if ! workbench upload "$f" "$REMOTE_ROOT/$rel" --instance-id "$INSTANCE_ID" ${REGION:+--region "$REGION"} --force >/tmp/.wb_upload.log 2>&1; then
     cat /tmp/.wb_upload.log >&2
     die "上传失败：$f"
   fi
@@ -373,7 +382,7 @@ EOS
 } > /tmp/.cloudlink_deploy_remote.sh
 
 info "在 ECS 上执行（超时 ${TIMEOUT}s）"
-workbench upload /tmp/.cloudlink_deploy_remote.sh "$REMOTE_SCRIPT" --instance-id "$INSTANCE_ID" --force >/dev/null 2>&1 \
+workbench upload /tmp/.cloudlink_deploy_remote.sh "$REMOTE_SCRIPT" --instance-id "$INSTANCE_ID" ${REGION:+--region "$REGION"} --force >/dev/null 2>&1 \
   || die "上传部署脚本失败"
 
 if ! wb_exec "bash $REMOTE_SCRIPT" "$TIMEOUT"; then

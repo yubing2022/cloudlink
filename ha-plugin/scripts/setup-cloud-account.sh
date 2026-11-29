@@ -4,7 +4,7 @@
 
 set -e
 
-CLOUD_URL="${1:-http://118.31.225.109:8000}"
+CLOUD_URL="${1:-http://8.153.212.36:8000}"
 HA_TOKEN="${2:-}"
 EMAIL="${3:-me@example.com}"
 PASSWORD="${4:-changeme123456}"

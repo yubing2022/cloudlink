@@ -22,7 +22,7 @@
 python tests/integration/test_api.py
 
 # 自定义地址
-python tests/integration/test_api.py http://118.31.225.109
+python tests/integration/test_api.py http://8.153.212.36
 python tests/integration/test_api.py https://api.your-domain.com
 ```
 

@@ -6,7 +6,7 @@ Verifies the deployed API conforms to expectations.
 
 Usage:
     python test_api.py [BASE_URL]
-    python test_api.py                       # default: http://118.31.225.109
+    python test_api.py                       # default: http://8.153.212.36
     python test_api.py http://localhost:8000 # local
 
 Exit code: 0 on success, 1 on failure.
@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 import httpx
 import websockets
 
-DEFAULT_BASE_URL = "http://118.31.225.109"
+DEFAULT_BASE_URL = "http://8.153.212.36"
 
 BASE_URL = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_BASE_URL
 # WebSocket goes directly to backend:8000 (avoids nginx WS issue)

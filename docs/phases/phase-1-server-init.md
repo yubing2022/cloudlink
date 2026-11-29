@@ -21,19 +21,19 @@
 **采用方式**：[alibabacloud-workbench-cli](https://github.com/aliyun/alibabacloud-workbench-cli) 远程执行，**无需公网 SSH 暴露**
 
 **服务器信息**（实际）：
-- 实例 ID：`i-bp17ymd3baklc58tzbth`
+- 实例 ID：`i-uf62otr6k3uan5j8gu3h`
 - 区域：杭州 (cn-hangzhou)
-- 公网 IP：118.31.225.109
+- 公网 IP：8.153.212.36
 - 规格：ecs.e-c1m1.large (2 vCPU / 2GB RAM)
 - 系统：Ubuntu 22.04.5 LTS，x86_64
 
 **实际执行步骤**：
 ```bash
 # 1. 上传脚本（macOS 本地）
-workbench upload scripts/init-server.sh /tmp/init-server.sh   --instance-id i-bp17ymd3baklc58tzbth --force
+workbench upload scripts/init-server.sh /tmp/init-server.sh   --instance-id i-uf62otr6k3uan5j8gu3h --force
 
 # 2. 远程执行（最多 20 分钟超时）
-workbench exec --instance-id i-bp17ymd3baklc58tzbth   --timeout 1200 --command "bash /tmp/init-server.sh"
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h   --timeout 1200 --command "bash /tmp/init-server.sh"
 ```
 
 **遇到的问题与修复**：

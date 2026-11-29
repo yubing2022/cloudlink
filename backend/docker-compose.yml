@@ -33,7 +33,15 @@ services:
       retries: 5
 
   backend:
-    build: .
+    build:
+      context: .
+      # 国内 ECS 上 deb.debian.org / pypi.org 不可达，构建会卡死，
+      # 所以默认指向阿里云内网镜像。换环境时用环境变量覆盖：
+      #   APT_MIRROR=deb.debian.org PIP_INDEX_URL=https://pypi.org/simple/
+      args:
+        APT_MIRROR: ${APT_MIRROR:-mirrors.cloud.aliyuncs.com}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-http://mirrors.cloud.aliyuncs.com/pypi/simple/}
+        PIP_TRUSTED_HOST: ${PIP_TRUSTED_HOST:-mirrors.cloud.aliyuncs.com}
     container_name: cloudlink-backend
     restart: unless-stopped
     depends_on:

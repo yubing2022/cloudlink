@@ -6,7 +6,7 @@
 
 ## 0. 30 秒 TL;DR
 
-后端跑在阿里云 ECS `i-bp17ymd3baklc58tzbth`（`118.31.225.109:8000`），用 `workbench` CLI 通过 OSS 中转部署。日常只需要一条命令：
+后端跑在阿里云 ECS `i-uf62otr6k3uan5j8gu3h`（`8.153.212.36:8000`），用 `workbench` CLI 通过 OSS 中转部署。日常只需要一条命令：
 
 ```bash
 cd /Users/guoyubing/WorkBuddy/cloudlink
@@ -43,7 +43,7 @@ cloudlink-backend (FastAPI + uvicorn, :8000)
 
 - **Mac（guoyubing 的本机）**：日常开发在这里。`/Users/guoyubing/WorkBuddy/cloudlink/` 是工作区。`git` 在这里跑。
 - **`workbench` CLI** (`/usr/local/bin/workbench`)：阿里云提供的免 SSH 直连 ECS 工具，通过 OSS 中转文件 + 调 ECS API 执行命令。比 SSH 简单，比 SSH 慢。
-- **ECS (`i-bp17ymd3baklc58tzbth`, `118.31.225.109:8000`)**：线上后端。
+- **ECS (`i-uf62otr6k3uan5j8gu3h`, `8.153.212.36:8000`)**：线上后端。
 - **HA 实例** (`192.168.3.143`)：家里树莓派，HA 跑在这里。cloudlink 集成通过 WSS 连 ECS。
 - **APK / Android 手机**：用户手机，装的是 **CloudLink App 本身**（`com.yubing.cloudlink`），capability 服务 `CloudLinkCapabilityService` 就内嵌在这个 APK 里（不是独立 APK）。AgentBridgeClient 通过 `ACTION_CAPABILITY_PROVIDER` 扫到它。
 
@@ -112,7 +112,7 @@ scripts/deploy.sh backend/app/api/devices.py   # 只部署指定文件
 3. **用 workbench 上传文件到 ECS 上的副本**
    ```bash
    workbench upload <local_file> /opt/cloudlink/backend/<path> \
-     --instance-id i-bp17ymd3baklc58tzbth --force
+     --instance-id i-uf62otr6k3uan5j8gu3h --force
    ```
    - `<local_file>` 是 Mac 上的绝对路径，比如 `/Users/guoyubing/WorkBuddy/cloudlink/backend/app/api/devices.py`
    - `<path>` 是 ECS 上 `/opt/cloudlink/backend/` 之后的相对路径，比如 `app/api/devices.py`
@@ -120,7 +120,7 @@ scripts/deploy.sh backend/app/api/devices.py   # 只部署指定文件
 
 4. **用 `docker cp` 覆盖到运行中的容器里 + 清 `__pycache__` + 重启**
    ```bash
-   workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "
+   workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "
      docker cp /opt/cloudlink/backend/<path> cloudlink-backend:/app/<path> &&
      docker exec cloudlink-backend find /app/app -name __pycache__ -type d -exec rm -rf {} + &&
      docker restart cloudlink-backend
@@ -131,7 +131,7 @@ scripts/deploy.sh backend/app/api/devices.py   # 只部署指定文件
 
 5. **健康检查**
    ```bash
-   workbench exec --instance-id i-bp17ymd3baklc58tzbth \
+   workbench exec --instance-id i-uf62otr6k3uan5j8gu3h \
      --command "curl -s -o /dev/null -w 'health HTTP %{http_code}\\n' http://localhost:8000/health"
    ```
    - 必须 `HTTP 200`。如果不是，看 `docker logs --tail 50 cloudlink-backend` 排查
@@ -141,11 +141,11 @@ scripts/deploy.sh backend/app/api/devices.py   # 只部署指定文件
 ```bash
 # 假设刚改完 backend/app/api/devices.py
 workbench upload /Users/guoyubing/WorkBuddy/cloudlink/backend/app/api/devices.py \
-  /opt/cloudlink/backend/app/api/devices.py --instance-id i-bp17ymd3baklc58tzbth --force && \
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command \
+  /opt/cloudlink/backend/app/api/devices.py --instance-id i-uf62otr6k3uan5j8gu3h --force && \
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command \
   "docker cp /opt/cloudlink/backend/app/api/devices.py cloudlink-backend:/app/app/api/devices.py && docker exec cloudlink-backend find /app/app -name __pycache__ -type d -exec rm -rf {} + && docker restart cloudlink-backend" && \
 sleep 6 && \
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "curl -s -o /dev/null -w 'health HTTP %{http_code}\\n' http://localhost:8000/health"
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "curl -s -o /dev/null -w 'health HTTP %{http_code}\\n' http://localhost:8000/health"
 ```
 
 ### 2.3 多文件改动
@@ -154,13 +154,13 @@ workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "curl -s -o /dev/n
 
 ```bash
 workbench upload /Users/guoyubing/WorkBuddy/cloudlink/backend/app/api/devices.py \
-  /opt/cloudlink/backend/app/api/devices.py --instance-id i-bp17ymd3baklc58tzbth --force
+  /opt/cloudlink/backend/app/api/devices.py --instance-id i-uf62otr6k3uan5j8gu3h --force
 workbench upload /Users/guoyubing/WorkBuddy/cloudlink/backend/app/api/ws.py \
-  /opt/cloudlink/backend/app/api/ws.py --instance-id i-bp17ymd3baklc58tzbth --force
+  /opt/cloudlink/backend/app/api/ws.py --instance-id i-uf62otr6k3uan5j8gu3h --force
 workbench upload /Users/guoyubing/WorkBuddy/cloudlink/backend/app/ws/manager.py \
-  /opt/cloudlink/backend/app/ws/manager.py --instance-id i-bp17ymd3baklc58tzbth --force
+  /opt/cloudlink/backend/app/ws/manager.py --instance-id i-uf62otr6k3uan5j8gu3h --force
 
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "
   docker cp /opt/cloudlink/backend/app/api/devices.py cloudlink-backend:/app/app/api/devices.py
   docker cp /opt/cloudlink/backend/app/api/ws.py cloudlink-backend:/app/app/api/ws.py
   docker cp /opt/cloudlink/backend/app/ws/manager.py cloudlink-backend:/app/app/ws/manager.py
@@ -168,7 +168,7 @@ workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "
   docker restart cloudlink-backend
 "
 sleep 6
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "curl -s -o /dev/null -w 'health HTTP %{http_code}\\n' http://localhost:8000/health"
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "curl -s -o /dev/null -w 'health HTTP %{http_code}\\n' http://localhost:8000/health"
 ```
 
 ### 2.4 配置文件改动（`docker-compose.yml`, `.env.production`, `nginx`, `Dockerfile`）
@@ -178,22 +178,22 @@ workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "curl -s -o /dev/n
 ```bash
 cd /Users/guoyubing/WorkBuddy/cloudlink/backend
 # 上传新文件到 ECS
-workbench upload docker-compose.yml /opt/cloudlink/backend/docker-compose.yml --instance-id i-bp17ymd3baklc58tzbth --force
+workbench upload docker-compose.yml /opt/cloudlink/backend/docker-compose.yml --instance-id i-uf62otr6k3uan5j8gu3h --force
 # 重建并重启（注意 build 会拉镜像、慢一点）
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "cd /opt/cloudlink/backend && docker compose --env-file .env.production build backend && docker compose --env-file .env.production up -d"
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "cd /opt/cloudlink/backend && docker compose --env-file .env.production build backend && docker compose --env-file .env.production up -d"
 ```
 
 数据库 schema 变更走 alembic：
 
 ```bash
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "cd /opt/cloudlink/backend && docker compose --env-file .env.production exec backend alembic upgrade head"
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "cd /opt/cloudlink/backend && docker compose --env-file .env.production exec backend alembic upgrade head"
 ```
 
 **当前没有需要重建镜像的改动**——代码改动都在 Python 文件里，全部走 §2.1 流程。
 
 ### 2.5 不用 SSH
 
-理论上可以用 SSH 登 ECS（`ssh root@118.31.225.109`），但**走 workbench 更省事**。除非 workbench 挂了，否则别用 SSH。
+理论上可以用 SSH 登 ECS（`ssh root@8.153.212.36`），但**走 workbench 更省事**。除非 workbench 挂了，否则别用 SSH。
 
 ---
 
@@ -226,7 +226,7 @@ backend/
 │   ├── conftest.py              # SQLite-in-memory 测试引擎 + 公共 fixture
 │   ├── test_devices.py          # 主测试文件（21 用例）
 │   ├── test_auth.py
-│   └── integration/             # 跑线上 ECS 的脚本（默认目标 http://118.31.225.109）
+│   └── integration/             # 跑线上 ECS 的脚本（默认目标 http://8.153.212.36）
 ├── docker-compose.yml
 ├── Dockerfile
 ├── .env.production              # ECS 用，**未 git-tracked**，含 JWT_SECRET/FERNET_KEY/DB pwd
@@ -243,7 +243,7 @@ python3 -m pytest tests/ -q                  # 全跑
 
 测试用 **SQLite in-memory**（`tests/conftest.py` 把 `DATABASE_URL` 替换），所以**本地不需要 Postgres**。`test_devices.py` 当前 21 用例全绿。
 
-注意 `tests/integration/test_api.py` 跑的是**真实 ECS**（默认 `http://118.31.225.109`），会做实际的 HTTP 请求——**别在本地无脑跑**。如果要跑，需要：
+注意 `tests/integration/test_api.py` 跑的是**真实 ECS**（默认 `http://8.153.212.36`），会做实际的 HTTP 请求——**别在本地无脑跑**。如果要跑，需要：
 - HA 插件已经连上云
 - 后端已经跑新版代码
 - 接受它会创建/删除测试数据
@@ -353,7 +353,7 @@ EOF
 其中 hash 是用后端的 `hash_password()` 算出来的。**最稳的方式**是用 workbench exec 跑 Python：
 
 ```bash
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "
   docker exec cloudlink-backend python -c \"from app.core.security import hash_password; print(hash_password('Cloud@2024'))\"
 "
 # 把输出塞到 SQL 里
@@ -365,7 +365,7 @@ NEW_HASH=$(workbench exec ... --command "docker exec cloudlink-backend python -c
 **永远记得测完把原 hash 写回去**。我每次都把原始 hash 提前抓下来备份：
 
 ```bash
-ORIG=$(workbench exec --instance-id i-bp17ymd3baklc58tzbth --command \
+ORIG=$(workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command \
   "docker exec cloudlink-postgres psql -U cloudlink -d cloudlink -At -c \"SELECT password_hash FROM users WHERE email='guoyubing123@163.com';\"")
 # 存到本地一个文件
 echo "$ORIG" > /tmp/_orig_hash.txt
@@ -387,20 +387,20 @@ echo "$ORIG" > /tmp/_orig_hash.txt
 
 ```bash
 # 1. 列表：14 个非空设备
-curl -s -H "Authorization: Bearer $TOKEN" http://118.31.225.109:8000/api/devices | \
+curl -s -H "Authorization: Bearer $TOKEN" http://8.153.212.36:8000/api/devices | \
   python3 -c "import json,sys;d=json.load(sys.stdin);print(f'total {len(d)}  empty {sum(1 for x in d if not x[\"entities\"])}')"
 
 # 2. 单个 entity state
 curl -s -H "Authorization: Bearer $TOKEN" \
-  http://118.31.225.109:8000/api/devices/light.yeelink_cn_1208334138_mbulb3_s_2/state
+  http://8.153.212.36:8000/api/devices/light.yeelink_cn_1208334138_mbulb3_s_2/state
 
 # 3. action（控制）
 curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"domain":"light","service":"turn_off"}' \
-  http://118.31.225.109:8000/api/devices/light.yeelink_cn_1208334138_mbulb3_s_2/action
+  http://8.153.212.36:8000/api/devices/light.yeelink_cn_1208334138_mbulb3_s_2/action
 
 # 4. 后端日志
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "docker logs --tail 50 cloudlink-backend"
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "docker logs --tail 50 cloudlink-backend"
 ```
 
 ### 5.3 更新 HA 插件（并强制重新 sync）
@@ -446,14 +446,14 @@ ssh root@192.168.3.143 "ha core logs --lines 200 2>&1 | grep -i cloudlink | tail
 ### 5.5 看 ECS 后端实时日志
 
 ```bash
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "docker logs --tail 100 cloudlink-backend 2>&1 | grep -iE 'device_sync|action|error'"
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "docker logs --tail 100 cloudlink-backend 2>&1 | grep -iE 'device_sync|action|error'"
 ```
 
 ### 5.6 直查 Postgres
 
 ```bash
 # 注意 shell escaping：双层引号，里面的双引号要 escape
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "
   docker exec cloudlink-postgres psql -U cloudlink -d cloudlink -c \"
     SELECT id, ha_device_id, name, manufacturer, model
     FROM ha_devices
@@ -465,7 +465,7 @@ workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "
 
 或者用 stdin：
 ```bash
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "
   echo \"SELECT * FROM users WHERE id=60;\" | docker exec -i cloudlink-postgres psql -U cloudlink -d cloudlink
 "
 ```
@@ -473,7 +473,7 @@ workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "
 ### 5.7 看 HA 插件是否连上云（WS）
 
 ```bash
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "
   docker logs --tail 200 cloudlink-backend 2>&1 | grep -iE 'HA connected|HA disconnected|device_sync for instance'
 "
 ```
@@ -492,7 +492,7 @@ workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "
 | 2. 没有意外带入未跟踪文件 | `git status --short backend/` | 只能看到 `M` 或 `A`，没有 `??` 残留 |
 | 3. staged 的只有本次要部署的文件 | `git diff --cached --stat` | 路径都在预期范围内，没有误带 `.bak` |
 | 4. push 成功 | `git push origin main` | 看到 `To github.com:yubing2022/cloudlink.git` |
-| 5. health check | `curl -s -o /dev/null -w '%{http_code}\n' http://118.31.225.109:8000/health` | `200` |
+| 5. health check | `curl -s -o /dev/null -w '%{http_code}\n' http://8.153.212.36:8000/health` | `200` |
 | 6. HA 重新连接 | `ha core logs` 看 `WS connected` | 看到一行新的 connected 日志 |
 | 7. 实测 endpoint | curl 3-5 个 endpoint | 状态码 + 响应内容符合预期 |
 
@@ -581,7 +581,7 @@ curl -s http://127.0.0.1:9023/mcp -X POST -H 'Content-Type: application/json' \
 ### 8.1 health check 503 / 502
 
 ```bash
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "docker logs --tail 30 cloudlink-backend 2>&1"
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "docker logs --tail 30 cloudlink-backend 2>&1"
 ```
 
 常见原因：
@@ -596,7 +596,7 @@ workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "docker logs --tai
 ssh root@192.168.3.143 "ha core logs --lines 200 2>&1 | grep -iE 'cloudlink|connect error' | tail -20"
 
 # 2. 看后端
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "docker logs --tail 100 cloudlink-backend 2>&1 | grep -iE 'HA connected|HA disconnected' | tail -10"
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "docker logs --tail 100 cloudlink-backend 2>&1 | grep -iE 'HA connected|HA disconnected' | tail -10"
 ```
 
 常见原因：
@@ -607,7 +607,7 @@ workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "docker logs --tai
 ### 8.3 action 永远 timeout（5s 后 504）
 
 ```bash
-workbench exec --instance-id i-bp17ymd3baklc58tzbth --command "docker logs --tail 50 cloudlink-backend 2>&1 | grep -iE 'request_action_and_wait|device_action_result|504'"
+workbench exec --instance-id i-uf62otr6k3uan5j8gu3h --command "docker logs --tail 50 cloudlink-backend 2>&1 | grep -iE 'request_action_and_wait|device_action_result|504'"
 ```
 
 如果看到 `device_action_result` 但时间戳对不上 → plugin 在 process 但是慢。

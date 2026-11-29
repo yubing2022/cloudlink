@@ -1,6 +1,6 @@
 """Constants for the CloudLink integration."""
 DOMAIN = "cloudlink"
-DEFAULT_CLOUD_URL = "http://118.31.225.109:8000"
+DEFAULT_CLOUD_URL = "http://8.153.212.36:8000"
 
 # WebSocket reconnect backoff
 INITIAL_BACKOFF_SECONDS = 5

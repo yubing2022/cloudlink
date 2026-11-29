@@ -64,7 +64,7 @@ open -a "Android Studio" /path/to/cloudlink/android
 
 ## ⚙️ 后端地址配置
 
-**当前默认**：`http://118.31.225.109:8000`（你的云服务器公网 IP）
+**当前默认**：`http://8.153.212.36:8000`（你的云服务器公网 IP）
 
 修改位置：
 - `app/src/main/java/com/yourname/cloudlink/data/api/RetrofitClient.kt` 第 30 行 `BASE_URL`
