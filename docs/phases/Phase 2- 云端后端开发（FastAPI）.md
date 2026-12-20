@@ -113,7 +113,7 @@ touch app/__init__.py
 
 ### 步骤 2.2：数据模型（app/models/）
 
-按 [ARCHITECTURE.md §数据模型](../ARCHITECTURE.md#数据模型) 定义：
+按 [系统架构.md §数据模型](../系统架构.md#数据模型) 定义：
 
 - `user.py`：用户表
 - `ha_instance.py`：HA 实例表
@@ -137,7 +137,7 @@ touch app/__init__.py
 
 ### 步骤 2.5：API 路由（app/api/）
 
-按 [ARCHITECTURE.md §协议设计](../ARCHITECTURE.md#协议设计) 实现所有端点。
+按 [系统架构.md §协议设计](../系统架构.md#协议设计) 实现所有端点。
 
 **关键端点**：
 

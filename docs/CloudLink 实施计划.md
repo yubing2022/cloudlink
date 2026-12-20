@@ -25,14 +25,14 @@
 
 | 阶段 | 工作量 | 关键产出 |
 |---|---|---|
-| [Phase 0](phases/phase-0-prep.md) | 0.5 天 | 收集所有凭证（服务器、HA、域名、邮箱） |
-| [Phase 1](phases/phase-1-server-init.md) | 1 天 | 服务器初始化、安全加固、Docker 装好 |
-| [Phase 2](phases/phase-2-backend.md) | 2 天 | FastAPI 后端代码完成、API 测试通过 |
-| [Phase 3](phases/phase-3-deploy.md) | 0.5 天 | 后端通过 HTTPS 对外提供服务 |
-| [Phase 4](phases/phase-4-ha-plugin.md) | 1.5 天 | HA 插件可用，HA 设备上报到云 |
-| [Phase 5](phases/phase-5-android.md) | 3 天 | Android APK 装到手机，能控制设备 |
-| [Phase 6](phases/phase-6-integration.md) | 1 天 | 端到端跑通所有场景 |
-| [Phase 7](phases/phase-7-production.md) | 1 天 | 生产化加固、监控告警 |
+| [Phase 0](<phases/Phase 0- 准备工作.md>) | 0.5 天 | 收集所有凭证（服务器、HA、域名、邮箱） |
+| [Phase 1](<phases/Phase 1- 服务器初始化.md>) | 1 天 | 服务器初始化、安全加固、Docker 装好 |
+| [Phase 2](<phases/Phase 2- 云端后端开发（FastAPI）.md>) | 2 天 | FastAPI 后端代码完成、API 测试通过 |
+| [Phase 3](<phases/Phase 3- 云端后端部署.md>) | 0.5 天 | 后端通过 HTTPS 对外提供服务 |
+| [Phase 4](<phases/Phase 4- Home Assistant 自定义插件.md>) | 1.5 天 | HA 插件可用，HA 设备上报到云 |
+| [Phase 5](<phases/Phase 5- Android 客户端.md>) | 3 天 | Android APK 装到手机，能控制设备 |
+| [Phase 6](<phases/Phase 6- 端到端联调.md>) | 1 天 | 端到端跑通所有场景 |
+| [Phase 7](<phases/Phase 7- 生产化加固.md>) | 1 天 | 生产化加固、监控告警 |
 | **合计** | **约 10 天** | **整套系统可用** |
 
 ## 🔧 技术决策记录（ADR）

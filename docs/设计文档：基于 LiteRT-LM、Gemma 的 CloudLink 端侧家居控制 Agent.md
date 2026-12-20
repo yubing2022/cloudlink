@@ -3,7 +3,7 @@
 > 状态：Draft（待评审）
 > 日期：2026-10-27
 > 适用范围：CloudLink Android App（`:app` 模块）
-> 关联文档：`ARCHITECTURE.md`、`docs/api/*`、`AgentBridge_PalmClaw_MCP_Integration.md`（另一条 MCP 对接线）
+> 关联文档：`系统架构.md`、`docs/api/*`、`AgentBridge_PalmClaw_MCP_Integration.md`（另一条 MCP 对接线）
 
 ---
 
