@@ -21,7 +21,7 @@
 [HA Devices] ⇄ [HA + cloudlink plugin] ⇄ HTTPS/WS ⇄ [Cloud Server] ⇄ REST/WS ⇄ [Android App]
 ```
 
-详细架构：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+详细架构：[docs/ARCHITECTURE.md](docs/系统架构.md)
 
 ## 📦 仓库结构
 
@@ -31,7 +31,7 @@ cloudlink/
 ├── android/          # Kotlin + Compose 客户端
 ├── ha-plugin/        # HA 自定义集成
 ├── docs/             # 完整项目文档
-│   ├── PLAN.md       # 实施计划
+│   ├── CloudLink 实施计划.md       # 实施计划
 │   └── phases/       # 分阶段实施指南
 ├── infra/            # Nginx / systemd 配置
 └── scripts/          # 部署与诊断脚本
@@ -50,16 +50,16 @@ cloudlink/
 
 | 阶段 | 内容 | 文档 |
 |---|---|---|
-| Phase 0 | 信息收集 | [phase-0-prep.md](docs/phases/phase-0-prep.md) |
-| Phase 1 | 服务器初始化 | [phase-1-server-init.md](docs/phases/phase-1-server-init.md) |
-| Phase 2 | 后端开发 | [phase-2-backend.md](docs/phases/phase-2-backend.md) |
-| Phase 3 | 后端部署 | [phase-3-deploy.md](docs/phases/phase-3-deploy.md) |
-| Phase 4 | HA 插件 | [phase-4-ha-plugin.md](docs/phases/phase-4-ha-plugin.md) |
-| Phase 5 | Android 客户端 | [phase-5-android.md](docs/phases/phase-5-android.md) |
-| Phase 6 | 端到端联调 | [phase-6-integration.md](docs/phases/phase-6-integration.md) |
-| Phase 7 | 生产化 | [phase-7-production.md](docs/phases/phase-7-production.md) |
+| Phase 0 | 信息收集 | [Phase 0- 准备工作.md](<docs/phases/Phase 0- 准备工作.md>) |
+| Phase 1 | 服务器初始化 | [Phase 1- 服务器初始化.md](<docs/phases/Phase 1- 服务器初始化.md>) |
+| Phase 2 | 后端开发 | [Phase 2- 云端后端开发（FastAPI）.md](<docs/phases/Phase 2- 云端后端开发（FastAPI）.md>) |
+| Phase 3 | 后端部署 | [Phase 3- 云端后端部署.md](<docs/phases/Phase 3- 云端后端部署.md>) |
+| Phase 4 | HA 插件 | [Phase 4- Home Assistant 自定义插件.md](<docs/phases/Phase 4- Home Assistant 自定义插件.md>) |
+| Phase 5 | Android 客户端 | [Phase 5- Android 客户端.md](<docs/phases/Phase 5- Android 客户端.md>) |
+| Phase 6 | 端到端联调 | [Phase 6- 端到端联调.md](<docs/phases/Phase 6- 端到端联调.md>) |
+| Phase 7 | 生产化 | [Phase 7- 生产化加固.md](<docs/phases/Phase 7- 生产化加固.md>) |
 
-完整计划：[docs/PLAN.md](docs/PLAN.md)
+完整计划：[docs/PLAN.md](<docs/CloudLink 实施计划.md>)
 
 ## 🛠️ 技术栈
 

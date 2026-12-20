@@ -28,11 +28,11 @@ uvicorn app.main:app --reload --port 8000
 
 ### 生产部署
 
-参见 [Phase 3 文档](../docs/phases/phase-3-deploy.md)
+参见 [Phase 3 文档](<../docs/phases/Phase 3- 云端后端部署.md>)
 
 ## 📁 目录结构
 
-参见 [Phase 2 文档 §项目骨架](../docs/phases/phase-2-backend.md)
+参见 [Phase 2 文档 §项目骨架](<../docs/phases/Phase 2- 云端后端开发（FastAPI）.md>)
 
 ## 🧪 测试
 
